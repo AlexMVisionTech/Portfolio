@@ -1,8 +1,16 @@
 import { useEffect, useState } from 'react'
-import { quotes, profile } from '../data/profile'
+import { quotes } from '../data/profile'
 import { QuoteIcon, ChevronLeftIcon, ChevronRightIcon } from './Icons'
 
 const AUTOPLAY_MS = 6500
+
+// Fallback avatar: initials of the quoted person
+const initialsOf = (name) =>
+  name
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((w) => w[0])
+    .join('')
 
 export default function Quotes() {
   const [index, setIndex] = useState(0)
@@ -36,7 +44,7 @@ export default function Quotes() {
         <div className="testimonial-item" key={index}>
           <div className="testimonial-photo">
             <span aria-hidden="true">
-              {profile.photo ? <img src={profile.photo} alt="" /> : profile.initials}
+              {quote.image ? <img src={quote.image} alt="" /> : initialsOf(quote.author)}
             </span>
           </div>
 
@@ -65,6 +73,10 @@ export default function Quotes() {
             <ChevronRightIcon />
           </button>
         </div>
+
+        <p className="testimonial-credits">
+          Portraits via Wikimedia Commons: U.S. FDA (public domain) · Gage Skidmore, CC BY-SA 2.0 · Web Summit, CC BY 4.0
+        </p>
       </div>
     </section>
   )

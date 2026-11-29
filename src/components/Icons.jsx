@@ -88,3 +88,69 @@ export const NewsIcon = ({ size = 44 }) => (
     <path d="M11 6h7M11 10h7M11 14h7M11 18h4" />
   </svg>
 )
+
+// Journey icons — the education path stops
+export const ShieldIcon = ({ size = 18 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" {...base} aria-hidden="true">
+    <path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10Z" />
+    <path d="m9 12 2 2 4-4" />
+  </svg>
+)
+
+export const ChartIcon = ({ size = 18 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" {...base} aria-hidden="true">
+    <path d="M3 3v16a2 2 0 0 0 2 2h16" />
+    <path d="M7 15v-4M12 15V7M17 15v-6" />
+  </svg>
+)
+
+export const DatabaseIcon = ({ size = 18 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" {...base} aria-hidden="true">
+    <ellipse cx="12" cy="5" rx="8" ry="3" />
+    <path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5" />
+    <path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" />
+  </svg>
+)
+
+export const SparkIcon = ({ size = 18 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" {...base} aria-hidden="true">
+    <path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8" />
+  </svg>
+)
+
+export const GradCapIcon = ({ size = 18 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" {...base} aria-hidden="true">
+    <path d="M2 9 12 4l10 5-10 5L2 9Z" />
+    <path d="M6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5" />
+    <path d="M22 9v5" />
+  </svg>
+)
+
+export const TrophyIcon = ({ size = 14 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" {...base} aria-hidden="true">
+    <path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 0 1-10 0V4Z" />
+    <path d="M7 6H4v2a4 4 0 0 0 3 3.9M17 6h3v2a4 4 0 0 1-3 3.9" />
+  </svg>
+)
+
+export const GlobeIcon = ({ size = 13 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" {...base} aria-hidden="true">
+    <circle cx="12" cy="12" r="10" />
+    <path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20Z" />
+  </svg>
+)
+
+export const ShareIcon = ({ size = 20 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" {...base} aria-hidden="true">
+    <circle cx="18" cy="5" r="3" />
+    <circle cx="6" cy="12" r="3" />
+    <circle cx="18" cy="19" r="3" />
+    <path d="m8.6 10.7 6.8-4.4M8.6 13.3l6.8 4.4" />
+  </svg>
+)
+
+export const CheckIcon = ({ size = 20 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" {...base} aria-hidden="true">
+    <path d="m5 13 4 4L19 7" />
+  </svg>
+)

@@ -38,7 +38,7 @@ export const about = {
   roles: ['Data Engineer', 'AI Engineer', 'Cybersecurity Instructor', 'Software Developer'],
   paragraphs: [
     'Results-driven Data & AI Engineer with expertise in dataset ingestion, ETL/ELT pipeline design, database schema optimization and automated quality assurance benchmarking. Skilled in Python, SQL, Pandas, NumPy and REST API architecture, with practical experience engineering speech datasets at Qhala and processing media datasets at KBC.',
-    'I collaborate across data science and software teams to deliver reliable data infrastructure and automated reporting pipelines. Beyond data, I train the next generation of defenders as a Cybersecurity Instructor at CyberPro Global — live-fire labs, SOC operations and CTF hackathons — and ship end-to-end products as a Software Developer at IWAZOLAB.',
+    'I collaborate across data science and software teams to deliver reliable data infrastructure and automated reporting pipelines. Beyond data, I train the next generation of defenders as a Cybersecurity Instructor at CyberPro Global, running live-fire labs, SOC operations and CTF hackathons, and ship end-to-end products as a Software Developer at IWAZOLAB.',
   ],
   skills: [
     { name: 'Python · SQL · Pandas', pct: 90 },
@@ -46,14 +46,48 @@ export const about = {
     { name: 'Machine Learning & AI (ASR, NLP, RAG)', pct: 80 },
     { name: 'Cybersecurity (SOC, Pentesting, Linux)', pct: 75 },
   ],
+  // The education path, rendered as a compact journey (oldest → current).
+  // icon: shield | chart | spark | cap | data  ·  current: the stop you're
+  // on right now — gets the live "In Progress" treatment.
   education: [
-    { title: 'BSc Computer Science', meta: 'Daystar University · Sep 2022 — Nov 2026' },
-    { title: 'Certification in Artificial Intelligence', meta: 'Moringa School · 2026' },
-    { title: 'Certification in Data Science', meta: 'Moringa School · 2024 — 2025' },
-    { title: 'Certification in Cybersecurity', meta: 'CyberPro Global · 2024 — 2025' },
-    { title: 'Awards', meta: 'Machakos HackFest 2025 Winner · 1st Place Blockchain Track, MKSU Hackfest (Google Developers) · People\u2019s Choice 1st Place, NASA Space Apps Hackathon' },
-    { title: 'Languages', meta: 'English (Fluent) · Kiswahili (Fluent)' },
+    {
+      icon: 'shield',
+      title: 'Certification in Cybersecurity',
+      org: 'CyberPro Global',
+      period: '2024 – 2025',
+    },
+    {
+      icon: 'chart',
+      title: 'Certification in Data Science',
+      org: 'Moringa School',
+      period: '2024 – 2025',
+    },
+    {
+      icon: 'spark',
+      title: 'Certification in Artificial Intelligence',
+      org: 'Moringa School',
+      period: '2026',
+    },
+    {
+      icon: 'cap',
+      title: 'BSc Computer Science',
+      org: 'Daystar University',
+      period: 'Sep 2022 – Nov 2026',
+    },
+    {
+      icon: 'data',
+      title: 'Big Data',
+      org: 'WorldQuant University',
+      period: 'Now',
+      current: true,
+    },
   ],
+  awards: [
+    'Machakos HackFest 2025 Winner · 1st Place, Blockchain Track',
+    'MKSU HackFest (Google Developers) People\u2019s Choice · 1st Place',
+    'NASA Space Apps Hackathon 2025 People\u2019s Choice Winner',
+  ],
+  languages: ['English (Fluent)', 'Kiswahili (Fluent)'],
 }
 
 // ---------------------------------------------------------------------------
@@ -73,41 +107,44 @@ export const networth = [
 export const experience = [
   {
     period: 'Nov 2026',
-    role: 'Graduated — BSc Computer Science',
+    role: 'Graduated: BSc Computer Science',
     org: 'Daystar University',
+    highlights: ['President of the Daystar IT Association'],
     summary:
-      'Graduated with a Bachelor of Science in Computer Science — key focus: algorithms, data structures, software engineering, database systems, operating systems, computer networks and cybersecurity. Served as President of the Daystar IT Association (2025–2026) along the way.',
+      'Graduated with a Bachelor of Science in Computer Science, with key focus on algorithms, data structures, software engineering, database systems, operating systems, computer networks and cybersecurity. Served as President of the Daystar IT Association (2025–2026) along the way.',
   },
   {
-    period: '2026 — Present',
+    period: '2026 – Present',
     role: 'Cybersecurity Instructor',
     org: 'CyberPro Global',
+    // highlights: phrases inside `summary` that get the red-bold treatment
+    highlights: ['Kenya National Cybersecurity Hackathon 2026'],
     summary:
       'Deliver hands-on, live-fire cybersecurity training and cohort instruction aligned with industry certifications across foundational, intermediate and advanced tracks. Guide learners through browser-based virtual labs covering SOC Operations, Network Defense (RIP/OSPF routing & VLANs), Linux Server Hardening and AI Threat Testing sandboxes. Organized the Kenya National Cybersecurity Hackathon 2026 and mentor students in CTF hackathons, vulnerability assessment and practical threat mitigation.',
   },
   {
-    period: 'Jan 2026 — Present',
+    period: 'Jan 2026 – Present',
     role: 'Software Developer',
     org: 'IWAZOLAB',
     summary:
       'Architect and deploy end-to-end web applications and software solutions, directing frontend and backend development initiatives. Design scalable agentic workflows and robust development pipelines for reliable software deployment and lifecycle management. Drive technical research by establishing performance benchmarks, evaluation metrics and code testing across varied architectures.',
   },
   {
-    period: 'Jan 2026 — Oct 2026',
+    period: 'Jan 2026 – Oct 2026',
     role: 'Data Engineer & Quality Assurance',
     org: 'QHALA',
     summary:
-      'Researched and built foundational data components for Afrolingo, an Afrocentric low-resource language model. Led ASR dataset creation, annotation workflows and QA verification, optimizing data pipelines for Afrocentric speech models. Executed rigorous model-weights benchmarking and QA testing for Hakii AI across legal AI pipelines, and co-engineered BodaCare — an AI-driven digital health innovation for the informal transport sector.',
+      'Executed rigorous model-weights benchmarking, performance evaluation and QA testing for Hakii AI, validating linguistic accuracy, response quality and standards alignment across legal AI pipelines. Co-engineered BodaCare, an AI-driven digital health innovation for the informal transport sector, owning end-to-end QA verification and data quality to ship a reliable, user-ready product. Strengthened both releases with structured benchmarking, evaluation metrics and automated QA workflows that caught defects before production.',
   },
   {
-    period: 'Aug 2025 — Present',
+    period: 'Aug 2025 – Present',
     role: 'Volunteer Developer & Researcher',
     org: 'Daystar University Centre for AI, Modeling & Digital Trust (DCAMD)',
     summary:
       'Build and maintain research and learning tools using React, Django and Python. Collaborate on AI-driven projects including NLP tools, RAG pipelines and data analytics dashboards.',
   },
   {
-    period: '2025 — 2026',
+    period: '2025 – 2026',
     role: 'President',
     org: 'Daystar IT Association',
     summary:
@@ -146,7 +183,7 @@ export const projects = [
     short: 'ASR',
     link: '',
     description:
-      'Foundational data components for Afrolingo, an Afrocentric low-resource language model — ASR dataset creation, annotation workflows and quality assurance at Qhala.',
+      'Foundational data components for Afrolingo, an Afrocentric low-resource language model: ASR dataset creation, annotation workflows and quality assurance at Qhala.',
   },
   {
     title: 'Hakii AI',
@@ -176,7 +213,7 @@ export const projects = [
     short: 'AST',
     link: '',
     description:
-      'Featured web platform from my software engineering work at IWAZOLAB, alongside active participation in MLH Hackathons, Kaggle competitions, TryHackMe and HackTheBox.',
+      'People\u2019s Choice winner at the NASA Space Apps Hackathon 2025 with a React + Django web platform that helps scientists take on open research questions so no research is left pending, alongside active participation in MLH Hackathons, Kaggle competitions, TryHackMe and HackTheBox.',
   },
 ]
 
@@ -195,12 +232,12 @@ export const mentions = [
     link: 'https://profiles.daystar.ac.ke/blog/school-of-mission-and-theology-train-in-ai-literacy-tools-for-ministry-and-teaching',
   },
   {
-    title: 'Blockchain Track Winner — MKSU Hackfest 2025 (Predators Team)',
+    title: 'Blockchain Track Winner, MKSU Hackfest 2025 (Predators Team)',
     source: 'MKSU Connect Newsletter, Machakos University',
     date: 'Oct 2025',
     image: '/images/mention-mksu-hackfest.jpg',
     excerpt:
-      'Named with the Predators Team — all Daystar University — as Blockchain Track Winner at the MKSU Hackfest with Google Developers.',
+      'Named with the Predators Team, all Daystar University, as Blockchain Track Winner at the MKSU Hackfest with Google Developers.',
     link: 'https://mksu.ac.ke/wp-content/uploads/2026/01/Issue-118.pdf.pdf',
   },
   {
@@ -220,29 +257,45 @@ export const mentions = [
 //   node scripts/optimize-photo.mjs <input> public/images/<name>.jpg 900)
 // ---------------------------------------------------------------------------
 export const gallery = [
+  // 1–5: order set via the index numbers on the photo filenames.
   {
-    src: '/images/graduation.jpg',
-    title: 'Graduation — Daystar University',
-    date: 'Nov 2026',
+    src: '/images/Daystar Graduation - 2026 1.jpg',
+    title: 'Daystar Graduation 2026',
+    date: '',
   },
   {
-    src: '/images/kenya-cyber-hackathon-2026.jpg',
+    src: '/images/kenya-cyber-hackathon-2026 2.jpg',
     title: 'Kenya National Cybersecurity Hackathon 2026',
     date: '2026',
   },
   {
-    src: '/images/merishaw-academy-launch.jpg',
-    title: 'Merishaw Cybersecurity Academy Launch',
-    date: '',
-  },
-  {
-    src: '/images/cyberweek-ai-workshop.jpg',
+    src: '/images/cyberweek-ai-workshop 3.jpg',
     title: 'Cyberweek Pre-AI Workshop',
     date: '',
   },
   {
-    src: '/images/cyberweek-event.jpg',
-    title: 'Cyberweek Event',
+    src: '/images/merishaw-academy-launch 4.jpg',
+    title: 'Merishaw Cybersecurity Academy Launch',
+    date: '',
+  },
+  {
+    src: '/images/hakii-ai-to-the-world 5.jpg',
+    title: 'Hakii AI to the World',
+    date: '',
+  },
+  {
+    src: '/images/ambassador-philip-thigo.jpg',
+    title: 'With Ambassador Philip Thigo, MBS',
+    date: '',
+  },
+  {
+    src: '/images/agile-innovation-chapter-2.jpg',
+    title: 'Agile Innovation Chapter 2',
+    date: '',
+  },
+  {
+    src: '/images/nasa-space-apps-pre-workshop.jpg',
+    title: 'NASA Space Apps Pre-Workshop',
     date: '',
   },
   {
@@ -256,11 +309,6 @@ export const gallery = [
     date: '2025',
   },
   {
-    src: '/images/hakii-ai-to-the-world.jpg',
-    title: 'Hakii AI to the World',
-    date: '',
-  },
-  {
     src: '/images/nasa-spaceapps-2025.jpg',
     title: 'NASA Space Apps Hackathon',
     date: '2025',
@@ -269,22 +317,30 @@ export const gallery = [
 
 // ---------------------------------------------------------------------------
 // QUOTES — carousel on the red band (authorTitle = small caption).
+// image: portrait of the quoted person (falls back to initials if omitted).
+// Portrait sources (Wikimedia Commons):
+//   Deming: U.S. FDA, public domain
+//   Fiorina: Gage Skidmore, CC BY-SA 2.0
+//   Berners-Lee: Web Summit, CC BY 4.0
 // ---------------------------------------------------------------------------
 export const quotes = [
   {
     text: 'Without data, you are just another person with an opinion.',
     author: 'W. Edwards Deming',
     authorTitle: 'Statistician',
+    image: '/images/quote-deming.jpg',
   },
   {
     text: 'The goal is to turn data into information, and information into insight.',
     author: 'Carly Fiorina',
     authorTitle: 'Former CEO, Hewlett-Packard',
+    image: '/images/quote-fiorina.jpg',
   },
   {
     text: 'Data is a precious thing and will last longer than the systems themselves.',
     author: 'Tim Berners-Lee',
     authorTitle: 'Inventor of the Web',
+    image: '/images/quote-berners-lee.jpg',
   },
 ]
 

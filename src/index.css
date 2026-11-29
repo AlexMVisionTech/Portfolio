@@ -472,7 +472,7 @@ main > section {
 }
 
 .about-content {
-  padding: 60px 60px 45px;
+  padding: 64px 64px 50px;
 }
 
 .about-text p {
@@ -518,29 +518,252 @@ main > section {
   width: var(--bar);
 }
 
-.about-edu {
-  margin: 20px 0 25px;
-  padding-left: 2px;
+/* -----------------------------------------------------------------------
+   Education journey — a compact, editorial series: hairline rows on a
+   dashed rail, tinted status chips, a live "In Progress" stop.
+   ----------------------------------------------------------------------- */
+.journey {
+  position: relative;
+  margin: 8px 0 4px;
+  padding: 0;
   list-style: none;
 }
 
-.about-edu li {
-  padding: 8px 0 8px 22px;
-  position: relative;
-  font-size: 15px;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.07);
+/* The dashed rail — drawn top-to-bottom once the list enters view */
+.journey::before {
+  content: '';
+  position: absolute;
+  left: 14px;
+  top: 8px;
+  bottom: 16px;
+  width: 2px;
+  background-image: linear-gradient(to bottom, var(--red) 50%, transparent 0%);
+  background-size: 2px 8px;
+  opacity: 0.3;
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 1.1s ease 0.05s;
 }
 
-.about-edu li:last-child {
+.journey.visible::before {
+  clip-path: inset(0 0 0 0);
+}
+
+.journey-stop {
+  position: relative;
+  display: grid;
+  grid-template-columns: 30px 1fr;
+  gap: 14px;
+  align-items: center;
+  padding: 8px 12px 8px 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  opacity: 0;
+  transform: translateX(-10px);
+  transition:
+    opacity 0.55s ease calc(var(--i) * 0.14s),
+    transform 0.55s ease calc(var(--i) * 0.14s);
+}
+
+.journey-stop:last-child {
   border-bottom: none;
 }
 
-.about-edu li::before {
-  content: '+';
-  position: absolute;
-  left: 2px;
+.journey.visible .journey-stop {
+  opacity: 1;
+  transform: none;
+}
+
+/* Stop node — fills red as the rail reaches it */
+.journey-node {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  background: var(--white);
+  border: 1.5px solid rgba(239, 35, 60, 0.45);
   color: var(--red);
+  transition:
+    background 0.35s ease calc(var(--i) * 0.14s + 0.12s),
+    border-color 0.35s ease calc(var(--i) * 0.14s + 0.12s),
+    color 0.35s ease calc(var(--i) * 0.14s + 0.12s);
+}
+
+.journey.visible .journey-node {
+  background: var(--red);
+  border-color: var(--red);
+  color: var(--white);
+}
+
+.journey-stop:hover .journey-node {
+  border-color: var(--red);
+}
+
+/* Ping when a stop activates — the live stop pulses forever */
+.journey-node::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border: 1.5px solid var(--red);
+  border-radius: 50%;
+  opacity: 0;
+}
+
+.journey.visible .journey-node::after {
+  animation: journey-ping 0.7s ease-out calc(var(--i) * 0.14s + 0.2s) backwards;
+}
+
+.journey.visible .journey-live .journey-node::after {
+  animation: journey-live-pulse 2.2s cubic-bezier(0.2, 0.65, 0.3, 1)
+    calc(var(--i) * 0.14s + 0.7s) infinite;
+}
+
+@keyframes journey-ping {
+  0% { opacity: 0.5; transform: scale(1); }
+  100% { opacity: 0; transform: scale(2); }
+}
+
+@keyframes journey-live-pulse {
+  0% { opacity: 0.45; transform: scale(1); }
+  70%, 100% { opacity: 0; transform: scale(1.8); }
+}
+
+/* One line per stop: title · school · status chip */
+.journey-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 8px;
+  min-width: 0;
+}
+
+.journey-line h3 {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  color: var(--title);
+  transition: color 0.25s ease;
+}
+
+.journey-stop:hover .journey-line h3 {
+  color: var(--red);
+}
+
+.journey-org {
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+  color: var(--text);
+}
+
+.journey-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--red);
+  background: rgba(239, 35, 60, 0.07);
+  border: 1px solid rgba(239, 35, 60, 0.18);
+  padding: 3px 9px;
+  white-space: nowrap;
+}
+
+.chip-live {
+  color: var(--white);
+  background: var(--red);
+  border-color: var(--red);
+}
+
+.chip-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--white);
+  animation: chip-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes chip-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+
+/* Trophies & languages — quiet, corporate chips */
+.journey-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 4px 0 10px;
+}
+
+.badge-award,
+.badge-lang {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 11px;
+  font-size: 12px;
   font-weight: 600;
+  letter-spacing: 0.2px;
+  color: var(--dark);
+  background: var(--white);
+  border: 1px solid rgba(0, 0, 0, 0.09);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.badge-award {
+  color: var(--red);
+  background: rgba(239, 35, 60, 0.04);
+  border: 1px solid rgba(239, 35, 60, 0.25);
+}
+
+.badge-award:hover,
+.badge-lang:hover {
+  transform: translateY(-1px);
+}
+
+.badge-award:hover {
+  border-color: rgba(239, 35, 60, 0.55);
+}
+
+.badge-lang:hover {
+  border-color: rgba(0, 0, 0, 0.2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .journey::before {
+    transition: none;
+    clip-path: none;
+  }
+
+  .journey-stop {
+    transition: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .journey-node {
+    transition: none;
+    background: var(--red);
+    border-color: var(--red);
+    color: var(--white);
+  }
+
+  .journey.visible .journey-node::after,
+  .journey.visible .journey-live .journey-node::after {
+    animation: none;
+    opacity: 0;
+  }
+
+  .chip-dot {
+    animation: none;
+    opacity: 1;
+  }
 }
 
 @media (max-width: 991.98px) {
@@ -797,6 +1020,12 @@ main > section {
   font-size: 16px;
 }
 
+/* Highlighted phrases inside an accomplishment summary */
+.tree-card p .hl {
+  color: var(--red);
+  font-weight: 700;
+}
+
 @media (max-width: 767.98px) {
   .timeline::after {
     left: 8px;
@@ -813,6 +1042,14 @@ main > section {
 
   .tree-node {
     top: 30px;
+  }
+
+  /* Base rules pin the node/date/branch with higher-specificity selectors
+     (.tree-item.left .tree-node etc.), so the mobile resets must match
+     that specificity — otherwise dates land off-screen (horizontal
+     overflow) and nodes sit off the trunk line. */
+  .tree-item.left .tree-node,
+  .tree-item.right .tree-node {
     left: 0;
     right: auto;
   }
@@ -820,10 +1057,14 @@ main > section {
   .tree-date {
     position: relative;
     top: auto;
-    left: auto;
-    right: auto;
     display: inline-block;
     margin-bottom: 12px;
+  }
+
+  .tree-item.left .tree-date,
+  .tree-item.right .tree-date {
+    left: auto;
+    right: auto;
   }
 
   .tree-branch {
@@ -833,6 +1074,12 @@ main > section {
     height: 0;
     border: none;
     border-top: 2px solid rgba(239, 35, 60, 0.5);
+  }
+
+  .tree-item.left .tree-branch,
+  .tree-item.right .tree-branch {
+    left: 14px;
+    right: auto;
   }
 
   .tree-item.left .tree-card,
@@ -1263,6 +1510,15 @@ main > section {
   background: var(--white);
 }
 
+/* Photo credits — portraits of the quoted people (CC licenses) */
+.testimonial-credits {
+  margin: 18px 0 0;
+  font-size: 11.5px;
+  letter-spacing: 0.3px;
+  color: rgba(255, 255, 255, 0.55);
+  text-align: center;
+}
+
 @media (max-width: 767.98px) {
   .testimonial-text {
     border-radius: 60px;
@@ -1456,6 +1712,55 @@ main > section {
 
 .footer-social a:hover {
   color: var(--dark);
+}
+
+/* Share button — styled to sit with the social links */
+.share-wrap {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+}
+
+.footer-share {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  background: transparent;
+  border: none;
+  color: var(--white);
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.footer-share:hover {
+  color: var(--dark);
+}
+
+.footer-share:focus-visible {
+  outline: 2px solid var(--white);
+  outline-offset: 3px;
+}
+
+.share-toast {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 5px 10px;
+  background: var(--white);
+  color: var(--red);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  animation: toast-in 0.25s ease;
+}
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translate(-50%, 5px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
 }
 
 .footer-copyright {
@@ -1665,13 +1970,15 @@ main > section {
   }
 }
 
-/* Cards slide in from their side of the timeline, then pop */
+/* Cards emerge from the trunk, then pop. The slide is INWARD (toward
+   the card's final side) so hidden cards never overflow the container
+   and cause a phantom horizontal scrollbar while scrolling. */
 .reveal.fx-from-left:not(.visible) {
-  transform: translateX(-46px);
+  transform: translateX(46px);
 }
 
 .reveal.fx-from-right:not(.visible) {
-  transform: translateX(46px);
+  transform: translateX(-46px);
 }
 
 .tree-item.visible .tree-card {
@@ -1708,6 +2015,15 @@ main > section {
 
 @keyframes tree-tag-in {
   from { opacity: 0; transform: translateY(6px) scale(0.8); }
+}
+
+/* On phones the cards span the full width, so any horizontal slide
+   overflows the page — they rise into place instead. */
+@media (max-width: 767.98px) {
+  .reveal.fx-from-left:not(.visible),
+  .reveal.fx-from-right:not(.visible) {
+    transform: translateY(26px);
+  }
 }
 
 @media (max-width: 767.98px) {
@@ -1980,12 +2296,12 @@ main > section {
    glowing tips · badge-style credentials
    ========================================================================== */
 
-/* Photo panel — depth gradient behind the ID card */
+/* Photo panel — quiet dark base so the photo (and the red ID badge) speak */
 .about-img::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, transparent 50%, rgba(239, 35, 60, 0.35));
+  background: linear-gradient(180deg, rgba(17, 17, 17, 0.08) 0%, transparent 40%, rgba(17, 17, 17, 0.5) 100%);
   pointer-events: none;
 }
 
@@ -1997,43 +2313,45 @@ main > section {
   z-index: 2;
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 16px 22px;
-  background: var(--white);
-  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.22);
+  gap: 12px;
+  padding: 14px 18px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 24px 55px rgba(0, 0, 0, 0.28);
 }
 
 .about-id-card .id-badge {
   display: grid;
   place-items: center;
-  width: 46px;
-  height: 46px;
+  width: 44px;
+  height: 44px;
   background: var(--red);
   color: var(--white);
   font-weight: 800;
-  font-size: 15px;
+  font-size: 14px;
   letter-spacing: 1px;
 }
 
 .about-id-card .id-info strong {
   display: block;
-  font-size: 16px;
+  font-size: 15px;
   line-height: 1.35;
   color: var(--title);
 }
 
 .about-id-card .id-info p {
   margin: 0;
-  font-size: 13px;
+  font-size: 12px;
   color: var(--text);
-  line-height: 1.45;
+  line-height: 1.5;
 }
 
 .about-id-card .id-loc {
   display: flex;
   align-items: center;
   gap: 5px;
-  font-size: 12px;
+  font-size: 11px;
+  letter-spacing: 0.3px;
 }
 
 .about-id-card .id-loc svg {
@@ -2041,25 +2359,26 @@ main > section {
   flex-shrink: 0;
 }
 
-/* Identity chips under the heading */
+/* Identity chips under the heading — quiet uppercase micro-tags */
 .about-roles {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin: -16px 0 26px;
+  gap: 7px;
+  margin: -12px 0 28px;
 }
 
 .about-roles span {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  padding: 6px 14px;
-  font-size: 12.5px;
+  padding: 5px 12px;
+  font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.4px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
   color: var(--dark);
   background: var(--white);
-  border: 1px solid var(--border);
+  border: 1px solid rgba(0, 0, 0, 0.09);
   border-radius: 999px;
   transition: border-color 0.3s ease, color 0.3s ease;
 }
@@ -2071,37 +2390,46 @@ main > section {
 
 .about-roles span::before {
   content: '';
-  width: 6px;
-  height: 6px;
+  width: 5px;
+  height: 5px;
   border-radius: 50%;
   background: var(--red);
   flex-shrink: 0;
 }
 
+/* Body copy — measured lines, airy leading */
+.about .about-text p {
+  max-width: 680px;
+  margin-bottom: 18px;
+  font-size: 15.5px;
+  line-height: 1.85;
+}
+
 /* Lead paragraph — editorial red rule */
 .about-text p:first-child {
-  font-size: 17px;
+  font-size: 18px;
   font-weight: 500;
+  line-height: 1.75;
   color: var(--title);
-  padding-left: 16px;
+  padding-left: 18px;
   border-left: 3px solid var(--red);
 }
 
 /* Small uppercase section labels */
 .about-label {
-  margin: 28px 0 6px;
-  font-size: 12px;
+  margin: 32px 0 8px;
+  font-size: 11px;
   font-weight: 700;
-  letter-spacing: 2.5px;
+  letter-spacing: 2.2px;
   text-transform: uppercase;
   color: var(--red);
 }
 
-/* Skills — two-column grid, refined bars with glowing tips */
+/* Skills — two-column grid, fine bars with glowing tips */
 .about .skills {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 18px 40px;
+  gap: 16px 44px;
   margin: 6px 0 4px;
 }
 
@@ -2110,20 +2438,20 @@ main > section {
 }
 
 .about .skill-name p {
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 600;
   color: var(--dark);
 }
 
 .about .skill-name p:last-child {
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 700;
   color: var(--red);
 }
 
 .about .progress {
-  height: 8px;
-  border-radius: 8px;
+  height: 6px;
+  border-radius: 6px;
   background: #f2f2f2;
   box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.05);
   overflow: visible;
@@ -2131,7 +2459,7 @@ main > section {
 
 .about .progress .progress-bar {
   position: relative;
-  border-radius: 8px;
+  border-radius: 6px;
   background: linear-gradient(90deg, var(--red-dark), var(--red) 60%, #ff5a6e);
   transition: width 1.6s cubic-bezier(0.2, 0.65, 0.3, 1);
 }
@@ -2142,45 +2470,15 @@ main > section {
   right: 0;
   top: 50%;
   transform: translate(50%, -50%);
-  width: 12px;
-  height: 12px;
+  width: 10px;
+  height: 10px;
   background: var(--white);
-  border: 3px solid var(--red);
+  border: 2px solid var(--red);
   border-radius: 50%;
-  box-shadow: 0 0 10px rgba(239, 35, 60, 0.55);
+  box-shadow: 0 0 8px rgba(239, 35, 60, 0.45);
 }
 
 /* Credentials — red badge markers, cleaner hierarchy */
-.about .about-edu {
-  margin: 14px 0 30px;
-}
-
-.about .about-edu li {
-  padding: 12px 0 12px 42px;
-  font-size: 15px;
-}
-
-.about .about-edu li::before {
-  left: 0;
-  top: 12px;
-  width: 24px;
-  height: 24px;
-  display: grid;
-  place-items: center;
-  font-size: 15px;
-  background: rgba(239, 35, 60, 0.08);
-  border-radius: 6px;
-}
-
-.about .about-edu li strong {
-  color: var(--title);
-  font-weight: 600;
-}
-
-.about .about-edu .edu-meta {
-  color: var(--text);
-  font-size: 14px;
-}
 
 @media (max-width: 991.98px) {
   .about-id-card {
@@ -2209,3 +2507,51 @@ main > section {
     font-size: 16px;
   }
 }
+
+/* About header — left-aligned, editorial: red rule + eyebrow, feature title.
+   Overrides the centered crossing-line header used by other sections. */
+.about .section-header {
+  text-align: left;
+  margin-bottom: 34px;
+}
+
+.about .section-header p {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 10px;
+  padding-left: 0;
+  background: transparent;
+  font-size: 11px;
+  letter-spacing: 2.5px;
+}
+
+.about .section-header p::before {
+  position: static;
+  content: '';
+  width: 28px;
+  height: 2px;
+  background: var(--red);
+}
+
+.about .section-header p::after {
+  display: none;
+}
+
+.about .section-header h2 {
+  margin: 0;
+  font-size: 40px;
+  letter-spacing: -0.5px;
+}
+
+@media (max-width: 767.98px) {
+  .about .section-header h2 {
+    font-size: 30px;
+  }
+}
+
+/* Breathing room under the badges before the button */
+.about .btn {
+  margin-top: 16px;
+}
+

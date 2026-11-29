@@ -1,6 +1,64 @@
 import { useEffect, useState } from 'react'
 import { profile, navLinks } from '../data/profile'
-import { LinkedinIcon, GithubIcon, TwitterIcon, MailIcon, ChevronUpIcon, MapPinIcon } from './Icons'
+import {
+  LinkedinIcon,
+  GithubIcon,
+  TwitterIcon,
+  MailIcon,
+  ChevronUpIcon,
+  ShareIcon,
+  CheckIcon,
+} from './Icons'
+
+// Share this portfolio — native share sheet where available,
+// otherwise copies the link and confirms with a toast.
+function ShareButton() {
+  const [copied, setCopied] = useState(false)
+
+  const share = async () => {
+    const url = window.location.href.split('#')[0]
+    const data = {
+      title: `${profile.name} · ${profile.role}`,
+      text: profile.tagline || `${profile.name} · ${profile.role}`,
+      url,
+    }
+
+    if (navigator.share) {
+      try {
+        await navigator.share(data)
+        return
+      } catch (err) {
+        if (err && err.name === 'AbortError') return // user closed the sheet
+        // fall through to copy
+      }
+    }
+
+    try {
+      await navigator.clipboard.writeText(url)
+    } catch {
+      // Clipboard API unavailable (e.g. insecure context) — legacy fallback
+      const ta = document.createElement('textarea')
+      ta.value = url
+      ta.style.cssText = 'position:fixed;opacity:0'
+      document.body.appendChild(ta)
+      ta.select()
+      try { document.execCommand('copy') } catch {}
+      ta.remove()
+    }
+
+    setCopied(true)
+    setTimeout(() => setCopied(false), 2000)
+  }
+
+  return (
+    <span className="share-wrap">
+      {copied && <span className="share-toast" role="status">Link copied</span>}
+      <button className="footer-share" onClick={share} aria-label="Share this portfolio">
+        {copied ? <CheckIcon /> : <ShareIcon />}
+      </button>
+    </span>
+  )
+}
 
 function BackToTop() {
   const [show, setShow] = useState(false)
@@ -77,6 +135,7 @@ export default function Footer() {
                 <MailIcon />
               </a>
             )}
+            <ShareButton />
           </div>
         </div>
 

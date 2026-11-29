@@ -1,5 +1,22 @@
 import { about, profile } from '../data/profile'
-import { MapPinIcon } from './Icons'
+import {
+  MapPinIcon,
+  ShieldIcon,
+  ChartIcon,
+  SparkIcon,
+  GradCapIcon,
+  DatabaseIcon,
+  TrophyIcon,
+  GlobeIcon,
+} from './Icons'
+
+const JOURNEY_ICONS = {
+  shield: ShieldIcon,
+  chart: ChartIcon,
+  spark: SparkIcon,
+  cap: GradCapIcon,
+  data: DatabaseIcon,
+}
 
 export default function About() {
   return (
@@ -62,16 +79,47 @@ export default function About() {
             ))}
           </div>
 
-          <p className="about-label reveal">Credentials &amp; Highlights</p>
+          <p className="about-label reveal">The Journey</p>
 
-          <ul className="about-edu reveal">
-            {about.education.map((e) => (
-              <li key={e.title}>
-                <strong>{e.title}</strong>
-                {e.meta && <span className="edu-meta"> — {e.meta}</span>}
-              </li>
+          <ol className="journey reveal">
+            {about.education.map((stop, i) => {
+              const Icon = JOURNEY_ICONS[stop.icon] || GradCapIcon
+              return (
+                <li
+                  className={`journey-stop ${stop.current ? 'journey-live' : ''}`}
+                  key={stop.title}
+                  style={{ '--i': i }}
+                >
+                  <span className="journey-node" aria-hidden="true">
+                    <Icon size={15} />
+                  </span>
+                  <div className="journey-line">
+                    <h3>{stop.title}</h3>
+                    <span className="journey-org">{stop.org}</span>
+                    <span className={`journey-chip ${stop.current ? 'chip-live' : ''}`}>
+                      {stop.current && <span className="chip-dot" aria-hidden="true" />}
+                      {stop.current ? 'In Progress' : stop.period}
+                    </span>
+                  </div>
+                </li>
+              )
+            })}
+          </ol>
+
+          <p className="about-label reveal">Along The Way</p>
+
+          <div className="journey-badges reveal">
+            {about.awards.map((a) => (
+              <span className="badge-award" key={a}>
+                <TrophyIcon /> {a}
+              </span>
             ))}
-          </ul>
+            {about.languages.map((l) => (
+              <span className="badge-lang" key={l}>
+                <GlobeIcon /> {l}
+              </span>
+            ))}
+          </div>
 
           <a href="#accomplishments" className="btn reveal">
             Learn More

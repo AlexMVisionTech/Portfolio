@@ -1,6 +1,20 @@
 import { useEffect, useRef } from 'react'
 import { experience } from '../data/profile'
 
+// Render `summary` with any entry.highlights phrases in red bold
+function renderSummary(summary, highlights) {
+  if (!highlights || highlights.length === 0) return summary
+  const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+  const re = new RegExp(`(${highlights.map(escape).join('|')})`, 'g')
+  return summary.split(re).map((part, i) =>
+    highlights.includes(part) ? (
+      <strong className="hl" key={i}>{part}</strong>
+    ) : (
+      part
+    )
+  )
+}
+
 export default function Experience() {
   const timelineRef = useRef(null)
   const progressRef = useRef(null)
@@ -92,7 +106,7 @@ export default function Experience() {
                 )}
                 <h2>{job.role}</h2>
                 <h4>{job.org}</h4>
-                <p>{job.summary}</p>
+                <p>{renderSummary(job.summary, job.highlights)}</p>
               </div>
             </div>
           ))}
