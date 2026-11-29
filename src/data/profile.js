@@ -47,35 +47,30 @@ export const about = {
     { name: 'Cybersecurity (SOC, Pentesting, Linux)', pct: 75 },
   ],
   // The education path, rendered as a compact journey (oldest → current).
-  // icon: shield | chart | spark | cap | data  ·  current: the stop you're
-  // on right now — gets the live "In Progress" treatment.
+  // current: true marks the stop you're on right now — it gets the
+  // live "In Progress" treatment.
   education: [
     {
-      icon: 'shield',
       title: 'Certification in Cybersecurity',
       org: 'CyberPro Global',
       period: '2024 – 2025',
     },
     {
-      icon: 'chart',
       title: 'Certification in Data Science',
       org: 'Moringa School',
       period: '2024 – 2025',
     },
     {
-      icon: 'spark',
       title: 'Certification in Artificial Intelligence',
       org: 'Moringa School',
       period: '2026',
     },
     {
-      icon: 'cap',
       title: 'BSc Computer Science',
       org: 'Daystar University',
       period: 'Sep 2022 – Nov 2026',
     },
     {
-      icon: 'data',
       title: 'Big Data',
       org: 'WorldQuant University',
       period: 'Now',

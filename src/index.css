@@ -519,8 +519,8 @@ main > section {
 }
 
 /* -----------------------------------------------------------------------
-   Education journey — a compact, editorial series: hairline rows on a
-   dashed rail, tinted status chips, a live "In Progress" stop.
+   Education journey — a minimal route: small dots on a dashed rail,
+   one quiet line per stop, a live "In Progress" stop.
    ----------------------------------------------------------------------- */
 .journey {
   position: relative;
@@ -533,9 +533,9 @@ main > section {
 .journey::before {
   content: '';
   position: absolute;
-  left: 14px;
-  top: 8px;
-  bottom: 16px;
+  left: 6px;
+  top: 12px;
+  bottom: 14px;
   width: 2px;
   background-image: linear-gradient(to bottom, var(--red) 50%, transparent 0%);
   background-size: 2px 8px;
@@ -551,11 +551,10 @@ main > section {
 .journey-stop {
   position: relative;
   display: grid;
-  grid-template-columns: 30px 1fr;
+  grid-template-columns: 14px 1fr;
   gap: 14px;
   align-items: center;
-  padding: 8px 12px 8px 0;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  padding: 11px 0;
   opacity: 0;
   transform: translateX(-10px);
   transition:
@@ -563,40 +562,28 @@ main > section {
     transform 0.55s ease calc(var(--i) * 0.14s);
 }
 
-.journey-stop:last-child {
-  border-bottom: none;
-}
-
 .journey.visible .journey-stop {
   opacity: 1;
   transform: none;
 }
 
-/* Stop node — fills red as the rail reaches it */
+/* Stop dot — fills red as the rail reaches it */
 .journey-node {
   position: relative;
   z-index: 1;
-  display: grid;
-  place-items: center;
-  width: 30px;
-  height: 30px;
+  width: 10px;
+  height: 10px;
+  margin-left: 2px;
+  border-radius: 50%;
   background: var(--white);
-  border: 1.5px solid rgba(239, 35, 60, 0.45);
-  color: var(--red);
+  border: 2px solid var(--red);
   transition:
     background 0.35s ease calc(var(--i) * 0.14s + 0.12s),
-    border-color 0.35s ease calc(var(--i) * 0.14s + 0.12s),
-    color 0.35s ease calc(var(--i) * 0.14s + 0.12s);
+    border-color 0.35s ease calc(var(--i) * 0.14s + 0.12s);
 }
 
 .journey.visible .journey-node {
   background: var(--red);
-  border-color: var(--red);
-  color: var(--white);
-}
-
-.journey-stop:hover .journey-node {
-  border-color: var(--red);
 }
 
 /* Ping when a stop activates — the live stop pulses forever */
@@ -620,12 +607,12 @@ main > section {
 
 @keyframes journey-ping {
   0% { opacity: 0.5; transform: scale(1); }
-  100% { opacity: 0; transform: scale(2); }
+  100% { opacity: 0; transform: scale(2.2); }
 }
 
 @keyframes journey-live-pulse {
   0% { opacity: 0.45; transform: scale(1); }
-  70%, 100% { opacity: 0; transform: scale(1.8); }
+  70%, 100% { opacity: 0; transform: scale(2); }
 }
 
 /* One line per stop: title · school · status chip */
@@ -697,34 +684,26 @@ main > section {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin: 4px 0 10px;
+  margin: 6px 0 10px;
 }
 
 .badge-award,
 .badge-lang {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 6px 11px;
-  font-size: 12px;
+  padding: 5px 11px;
+  font-size: 11.5px;
   font-weight: 600;
-  letter-spacing: 0.2px;
+  letter-spacing: 0.3px;
   color: var(--dark);
   background: var(--white);
-  border: 1px solid rgba(0, 0, 0, 0.09);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
-  transition: border-color 0.25s ease, transform 0.25s ease;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  transition: border-color 0.25s ease;
 }
 
 .badge-award {
   color: var(--red);
-  background: rgba(239, 35, 60, 0.04);
-  border: 1px solid rgba(239, 35, 60, 0.25);
-}
-
-.badge-award:hover,
-.badge-lang:hover {
-  transform: translateY(-1px);
+  border-color: rgba(239, 35, 60, 0.22);
 }
 
 .badge-award:hover {
@@ -750,8 +729,6 @@ main > section {
   .journey-node {
     transition: none;
     background: var(--red);
-    border-color: var(--red);
-    color: var(--white);
   }
 
   .journey.visible .journey-node::after,
@@ -2417,7 +2394,7 @@ main > section {
 
 /* Small uppercase section labels */
 .about-label {
-  margin: 32px 0 8px;
+  margin: 34px 0 10px;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 2.2px;
@@ -2425,11 +2402,11 @@ main > section {
   color: var(--red);
 }
 
-/* Skills — two-column grid, fine bars with glowing tips */
+/* Skills — full-width rows, fine bars with glowing tips */
 .about .skills {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 16px 44px;
+  grid-template-columns: 1fr;
+  gap: 14px;
   margin: 6px 0 4px;
 }
 
@@ -2438,20 +2415,20 @@ main > section {
 }
 
 .about .skill-name p {
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--dark);
 }
 
 .about .skill-name p:last-child {
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 700;
   color: var(--red);
 }
 
 .about .progress {
-  height: 6px;
-  border-radius: 6px;
+  height: 5px;
+  border-radius: 5px;
   background: #f2f2f2;
   box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.05);
   overflow: visible;
@@ -2459,7 +2436,7 @@ main > section {
 
 .about .progress .progress-bar {
   position: relative;
-  border-radius: 6px;
+  border-radius: 5px;
   background: linear-gradient(90deg, var(--red-dark), var(--red) 60%, #ff5a6e);
   transition: width 1.6s cubic-bezier(0.2, 0.65, 0.3, 1);
 }
@@ -2470,8 +2447,8 @@ main > section {
   right: 0;
   top: 50%;
   transform: translate(50%, -50%);
-  width: 10px;
-  height: 10px;
+  width: 9px;
+  height: 9px;
   background: var(--white);
   border: 2px solid var(--red);
   border-radius: 50%;
@@ -2499,10 +2476,6 @@ main > section {
 }
 
 @media (max-width: 767.98px) {
-  .about .skills {
-    grid-template-columns: 1fr;
-  }
-
   .about-text p:first-child {
     font-size: 16px;
   }

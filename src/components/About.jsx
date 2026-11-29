@@ -1,22 +1,5 @@
 import { about, profile } from '../data/profile'
-import {
-  MapPinIcon,
-  ShieldIcon,
-  ChartIcon,
-  SparkIcon,
-  GradCapIcon,
-  DatabaseIcon,
-  TrophyIcon,
-  GlobeIcon,
-} from './Icons'
-
-const JOURNEY_ICONS = {
-  shield: ShieldIcon,
-  chart: ChartIcon,
-  spark: SparkIcon,
-  cap: GradCapIcon,
-  data: DatabaseIcon,
-}
+import { MapPinIcon } from './Icons'
 
 export default function About() {
   return (
@@ -82,42 +65,33 @@ export default function About() {
           <p className="about-label reveal">The Journey</p>
 
           <ol className="journey reveal">
-            {about.education.map((stop, i) => {
-              const Icon = JOURNEY_ICONS[stop.icon] || GradCapIcon
-              return (
-                <li
-                  className={`journey-stop ${stop.current ? 'journey-live' : ''}`}
-                  key={stop.title}
-                  style={{ '--i': i }}
-                >
-                  <span className="journey-node" aria-hidden="true">
-                    <Icon size={15} />
+            {about.education.map((stop, i) => (
+              <li
+                className={`journey-stop ${stop.current ? 'journey-live' : ''}`}
+                key={stop.title}
+                style={{ '--i': i }}
+              >
+                <span className="journey-node" aria-hidden="true" />
+                <div className="journey-line">
+                  <h3>{stop.title}</h3>
+                  <span className="journey-org">{stop.org}</span>
+                  <span className={`journey-chip ${stop.current ? 'chip-live' : ''}`}>
+                    {stop.current && <span className="chip-dot" aria-hidden="true" />}
+                    {stop.current ? 'In Progress' : stop.period}
                   </span>
-                  <div className="journey-line">
-                    <h3>{stop.title}</h3>
-                    <span className="journey-org">{stop.org}</span>
-                    <span className={`journey-chip ${stop.current ? 'chip-live' : ''}`}>
-                      {stop.current && <span className="chip-dot" aria-hidden="true" />}
-                      {stop.current ? 'In Progress' : stop.period}
-                    </span>
-                  </div>
-                </li>
-              )
-            })}
+                </div>
+              </li>
+            ))}
           </ol>
 
           <p className="about-label reveal">Along The Way</p>
 
           <div className="journey-badges reveal">
             {about.awards.map((a) => (
-              <span className="badge-award" key={a}>
-                <TrophyIcon /> {a}
-              </span>
+              <span className="badge-award" key={a}>{a}</span>
             ))}
             {about.languages.map((l) => (
-              <span className="badge-lang" key={l}>
-                <GlobeIcon /> {l}
-              </span>
+              <span className="badge-lang" key={l}>{l}</span>
             ))}
           </div>
 
