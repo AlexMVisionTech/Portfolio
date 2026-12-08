@@ -846,24 +846,8 @@ main > section {
   width: 100%;
 }
 
-.timeline::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  width: 16px;
-  margin-left: -8px;
-  /* Road ahead — pale strip with faint, static lane markings */
-  background-color: rgba(0, 0, 0, 0.05);
-  background-image: linear-gradient(180deg, rgba(0, 0, 0, 0.16) 0 10px, transparent 10px 18px);
-  background-size: 2px 18px;
-  background-repeat: repeat-y;
-  background-position: center top;
-  border-radius: 8px;
-}
-
-/* Tree rows — card on one side, date tag on the other */
+/* Tree rows — card on one side, date tag on the other. The road itself is
+   an SVG serpentine threaded through the nodes (see .road-svg below). */
 .tree-item {
   position: relative;
   width: 50%;
@@ -1010,11 +994,6 @@ main > section {
 }
 
 @media (max-width: 767.98px) {
-  .timeline::after {
-    left: 1px;
-    margin-left: 0;
-  }
-
   .tree-item,
   .tree-item.left,
   .tree-item.right {
@@ -1912,69 +1891,72 @@ main > section {
 }
 
 /* ==========================================================================
-   ACCOMPLISHMENTS TIMELINE — a road that paves itself as you drive down it
+   ACCOMPLISHMENTS TIMELINE — a winding road you drive down as you scroll
    ========================================================================== */
 
-/* The driven stretch: dark asphalt with white edge lines, paving over the
-   pale road-ahead as you scroll. The dashed center lane flows continuously,
-   like markings streaming under a moving car. */
-.timeline-progress {
+/* The road is an SVG serpentine threaded through the milestone nodes:
+   a pale "road ahead" underneath, asphalt + flowing lane markings clipped
+   to the traveled stretch, and a car that banks through every curve.
+   Geometry and driving live in Experience.jsx. */
+.road-svg {
   position: absolute;
-  top: 0;
-  left: 50%;
-  width: 16px;
-  margin-left: -8px;
-  height: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   z-index: 1;
-  background-color: #2e2e2e;
-  box-shadow:
-    inset 1px 0 0 rgba(255, 255, 255, 0.3),
-    inset -1px 0 0 rgba(255, 255, 255, 0.3),
-    0 0 24px rgba(239, 35, 60, 0.22);
+  pointer-events: none;
+  overflow: visible; /* let the rounded road ends breathe past the edges */
 }
 
-/* Flowing dashed center lane */
-.timeline-progress::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  width: 3px;
-  margin-left: -1.5px;
-  background-image: linear-gradient(180deg, #fff 0 10px, transparent 10px 20px);
-  background-size: 3px 20px;
-  background-repeat: repeat-y;
+/* Road ahead — pale strip with faint, static lane markings */
+.road-ahead {
+  fill: none;
+  stroke: rgba(0, 0, 0, 0.05);
+  stroke-width: 16;
+  stroke-linecap: round;
+}
+
+.road-ahead-lane {
+  fill: none;
+  stroke: rgba(0, 0, 0, 0.16);
+  stroke-width: 2;
+  stroke-dasharray: 10 8;
+}
+
+/* Driven stretch — dark asphalt; the white dashed center lane flows
+   continuously, like markings streaming under a moving car. */
+.road-asphalt {
+  fill: none;
+  stroke: #2e2e2e;
+  stroke-width: 16;
+  stroke-linecap: round;
+}
+
+.road-lane {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 3;
+  stroke-dasharray: 10 10;
   animation: road-lane-flow 0.6s linear infinite;
 }
 
 @keyframes road-lane-flow {
-  from { background-position: 0 0; }
-  to { background-position: 0 20px; }
+  to { stroke-dashoffset: -20; }
 }
 
-/* The vehicle riding the tip — headlights spilling onto the road ahead */
-.timeline-progress::after {
-  content: '';
-  position: absolute;
-  bottom: -12px;
-  left: 50%;
-  width: 12px;
-  height: 24px;
-  margin-left: -6px;
-  background: var(--red);
-  border: 2px solid var(--white);
-  border-radius: 8px;
-  box-shadow:
-    0 0 18px rgba(239, 35, 60, 0.85),
-    0 14px 32px 10px rgba(239, 35, 60, 0.22);
+/* The vehicle riding the tip — headlights forward, red glow around it */
+.road-car {
+  filter: drop-shadow(0 0 6px rgba(239, 35, 60, 0.9));
 }
 
-@media (max-width: 767.98px) {
-  .timeline-progress {
-    left: 1px;
-    margin-left: 0;
-  }
+.road-car-body {
+  fill: var(--red);
+  stroke: var(--white);
+  stroke-width: 2;
+}
+
+.road-car-light {
+  fill: #fff;
 }
 
 /* Cards emerge from the trunk, then pop. The slide is INWARD (toward
@@ -2041,7 +2023,10 @@ main > section {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .timeline-progress {
+  /* Reduced motion: keep the quiet road ahead, drop the driving */
+  .road-asphalt,
+  .road-lane,
+  .road-car {
     display: none;
   }
 
@@ -2060,9 +2045,9 @@ main > section {
 }
 
 /* --------------------------------------------------------------------------
-   Row illumination — cards light up when the glowing trunk tip hits their
-   node. The dim resting state only applies while the trunk effect is
-   running (.tree-fx), so reduced-motion users always see normal cards.
+   Row illumination — cards light up when the car reaches their node. The
+   dim resting state only applies while the driving effect is running
+   (.tree-fx), so reduced-motion users always see normal cards.
    -------------------------------------------------------------------------- */
 .timeline.tree-fx .tree-card {
   filter: brightness(0.93) saturate(0.85);
