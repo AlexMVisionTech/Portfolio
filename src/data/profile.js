@@ -14,7 +14,7 @@ export const profile = {
   tagline: '',
 
   location: 'Nairobi, Kenya',
-  phone: '+254 708 696356',
+  phone: '+254 708 696 356',
   email: 'alexmwera1@gmail.com',
 
   // Photo: public/profile-photo.jpg (drop-in replaceable)
@@ -37,14 +37,38 @@ export const about = {
   // Small identity chips shown under the About heading
   roles: ['Data Engineer', 'AI Engineer', 'Cybersecurity Instructor', 'Software Developer'],
   paragraphs: [
-    'Results-driven Data & AI Engineer with expertise in dataset ingestion, ETL/ELT pipeline design, database schema optimization and automated quality assurance benchmarking. Skilled in Python, SQL, Pandas, NumPy and REST API architecture, with practical experience engineering speech datasets at Qhala and processing media datasets at KBC.',
-    'I collaborate across data science and software teams to deliver reliable data infrastructure and automated reporting pipelines. Beyond data, I train the next generation of defenders as a Cybersecurity Instructor at CyberPro Global, running live-fire labs, SOC operations and CTF hackathons, and ship end-to-end products as a Software Developer at IWAZOLAB.',
+    'Data & AI Engineer with a BSc in Computer Science from Daystar University, experienced in building speech datasets, annotation workflows and QA benchmarks for AI models at Qhala, and processing media datasets at KBC. Skilled in Python, SQL and REST API design, with award-winning hackathon projects.',
+    'I collaborate across data science and software teams to deliver reliable data infrastructure, model benchmarking and automated QA pipelines — from Afrolingo\u2019s low-resource language data to Hakii AI\u2019s legal pipelines. Beyond data, I train the next generation of defenders as a Cybersecurity Instructor at CyberPro Global, running live-fire labs, SOC operations and CTF hackathons, and ship end-to-end products as a Volunteer Software Developer at IWAZOLAB.',
   ],
   skills: [
     { name: 'Python · SQL · Pandas', pct: 90 },
     { name: 'Data Engineering (ETL/ELT, Pipelines, QA)', pct: 88 },
     { name: 'Machine Learning & AI (ASR, NLP, RAG)', pct: 80 },
     { name: 'Cybersecurity (SOC, Pentesting, Linux)', pct: 75 },
+  ],
+  // Full technical toolkit, grouped exactly as on the CV. Rendered as
+  // categorized chip rows under the progress bars.
+  techStack: [
+    {
+      label: 'Languages',
+      items: ['Python', 'JavaScript (ES6+)', 'SQL', 'C', 'C++', 'PHP'],
+    },
+    {
+      label: 'Frameworks & Libraries',
+      items: ['React', 'Django', 'FastAPI', 'Django REST Framework', 'Node.js', 'Laravel', 'Tailwind CSS', 'Pandas', 'NumPy'],
+    },
+    {
+      label: 'Data & AI',
+      items: ['Data Curation & Pipelines', 'Dataset Annotation', 'Model Benchmarking & Evaluation', 'QA Testing', 'Power BI'],
+    },
+    {
+      label: 'Systems & DevOps',
+      items: ['Linux', 'Docker', 'Kubernetes', 'Git/GitHub', 'REST API Design', 'Database Management'],
+    },
+    {
+      label: 'Cybersecurity',
+      items: ['SOC Operations', 'Network Defense', 'Penetration Testing', 'Linux Hardening', 'Threat Analysis'],
+    },
   ],
   // The education path, rendered as a compact journey (oldest → current).
   // current: true marks the stop you're on right now — it gets the
@@ -70,17 +94,11 @@ export const about = {
       org: 'Daystar University',
       period: 'Sep 2022 – Nov 2026',
     },
-    {
-      title: 'Big Data',
-      org: 'WorldQuant University',
-      period: 'Now',
-      current: true,
-    },
   ],
   awards: [
-    'Machakos HackFest 2025 Winner · 1st Place, Blockchain Track',
-    'MKSU HackFest (Google Developers) People\u2019s Choice · 1st Place',
-    'NASA Space Apps Hackathon 2025 People\u2019s Choice Winner',
+    'Winner — Machakos HackFest 2025',
+    '1st Place, Blockchain Track — MKSU Hackfest (Google Developers)',
+    '1st Place, People\u2019s Choice — NASA Space Apps Hackathon',
   ],
   languages: ['English (Fluent)', 'Kiswahili (Fluent)'],
 }
@@ -119,17 +137,18 @@ export const experience = [
   },
   {
     period: 'Jan 2026 – Present',
-    role: 'Software Developer',
+    role: 'Volunteer Software Developer',
     org: 'IWAZOLAB',
     summary:
       'Architect and deploy end-to-end web applications and software solutions, directing frontend and backend development initiatives. Design scalable agentic workflows and robust development pipelines for reliable software deployment and lifecycle management. Drive technical research by establishing performance benchmarks, evaluation metrics and code testing across varied architectures.',
   },
   {
-    period: 'Jan 2026 – Oct 2026',
+    period: 'Jan 2026 – Nov 2026',
     role: 'Data Engineer & Quality Assurance',
     org: 'QHALA',
+    highlights: ['Afrolingo'],
     summary:
-      'Executed rigorous model-weights benchmarking, performance evaluation and QA testing for Hakii AI, validating linguistic accuracy, response quality and standards alignment across legal AI pipelines. Co-engineered BodaCare, an AI-driven digital health innovation for the informal transport sector, owning end-to-end QA verification and data quality to ship a reliable, user-ready product. Strengthened both releases with structured benchmarking, evaluation metrics and automated QA workflows that caught defects before production.',
+      'Led Automatic Speech Recognition (ASR) dataset creation, annotation workflows and quality assurance verification for Afrocentric speech models, and researched and built foundational data components for Afrolingo, an Afrocentric low-resource language model. Benchmarked model weights and ran QA testing for Hakii AI, evaluating performance, linguistic accuracy and standards alignment across legal AI pipelines. Co-engineered and tested BodaCare, an AI-driven digital health tracking tool for the informal transport sector.',
   },
   {
     period: 'Aug 2025 – Present',

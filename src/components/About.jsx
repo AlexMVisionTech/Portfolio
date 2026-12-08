@@ -62,6 +62,25 @@ export default function About() {
             ))}
           </div>
 
+          {/* Full toolkit — categorized chip rows from the CV */}
+          {about.techStack?.length > 0 && (
+            <>
+              <p className="about-label reveal">Tech Stack</p>
+              <div className="tech-stack reveal">
+                {about.techStack.map((group) => (
+                  <div className="tech-group" key={group.label}>
+                    <span className="tech-group-label">{group.label}</span>
+                    <div className="tech-chips">
+                      {group.items.map((item) => (
+                        <span className="tech-chip" key={item}>{item}</span>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </>
+          )}
+
           <p className="about-label reveal">The Journey</p>
 
           <ol className="journey reveal">
