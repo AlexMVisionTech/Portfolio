@@ -834,7 +834,7 @@ main > section {
 }
 
 /* --------------------------------------------------------------------------
-   Accomplishments — alternating center-line timeline
+   Accomplishments — alternating cards along a central road
    -------------------------------------------------------------------------- */
 .experience {
   position: relative;
@@ -849,12 +849,18 @@ main > section {
 .timeline::after {
   content: '';
   position: absolute;
-  width: 2px;
-  background: var(--red);
   top: 0;
   bottom: 0;
   left: 50%;
-  margin-left: -1px;
+  width: 16px;
+  margin-left: -8px;
+  /* Road ahead — pale strip with faint, static lane markings */
+  background-color: rgba(0, 0, 0, 0.05);
+  background-image: linear-gradient(180deg, rgba(0, 0, 0, 0.16) 0 10px, transparent 10px 18px);
+  background-size: 2px 18px;
+  background-repeat: repeat-y;
+  background-position: center top;
+  border-radius: 8px;
 }
 
 /* Tree rows — card on one side, date tag on the other */
@@ -1005,7 +1011,8 @@ main > section {
 
 @media (max-width: 767.98px) {
   .timeline::after {
-    left: 8px;
+    left: 1px;
+    margin-left: 0;
   }
 
   .tree-item,
@@ -1905,44 +1912,67 @@ main > section {
 }
 
 /* ==========================================================================
-   ACCOMPLISHMENTS TIMELINE — scroll-drawn glowing line + card reveals
+   ACCOMPLISHMENTS TIMELINE — a road that paves itself as you drive down it
    ========================================================================== */
 
-/* Base line becomes faint; the glowing progress line draws over it */
-.timeline::after {
-  background: rgba(239, 35, 60, 0.15);
-}
-
+/* The driven stretch: dark asphalt with white edge lines, paving over the
+   pale road-ahead as you scroll. The dashed center lane flows continuously,
+   like markings streaming under a moving car. */
 .timeline-progress {
   position: absolute;
   top: 0;
   left: 50%;
-  width: 4px;
-  margin-left: -2px;
+  width: 16px;
+  margin-left: -8px;
   height: 0;
-  border-radius: 2px;
-  background: linear-gradient(180deg, var(--red), #ff8a9b);
-  box-shadow: 0 0 14px rgba(239, 35, 60, 0.75);
   z-index: 1;
+  background-color: #2e2e2e;
+  box-shadow:
+    inset 1px 0 0 rgba(255, 255, 255, 0.3),
+    inset -1px 0 0 rgba(255, 255, 255, 0.3),
+    0 0 24px rgba(239, 35, 60, 0.22);
 }
 
+/* Flowing dashed center lane */
+.timeline-progress::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 3px;
+  margin-left: -1.5px;
+  background-image: linear-gradient(180deg, #fff 0 10px, transparent 10px 20px);
+  background-size: 3px 20px;
+  background-repeat: repeat-y;
+  animation: road-lane-flow 0.6s linear infinite;
+}
+
+@keyframes road-lane-flow {
+  from { background-position: 0 0; }
+  to { background-position: 0 20px; }
+}
+
+/* The vehicle riding the tip — headlights spilling onto the road ahead */
 .timeline-progress::after {
   content: '';
   position: absolute;
-  bottom: -6px;
+  bottom: -12px;
   left: 50%;
   width: 12px;
-  height: 12px;
+  height: 24px;
   margin-left: -6px;
-  background: var(--white);
-  border: 2px solid var(--red);
-  border-radius: 50%;
-  box-shadow: 0 0 12px rgba(239, 35, 60, 0.9);
+  background: var(--red);
+  border: 2px solid var(--white);
+  border-radius: 8px;
+  box-shadow:
+    0 0 18px rgba(239, 35, 60, 0.85),
+    0 14px 32px 10px rgba(239, 35, 60, 0.22);
 }
 
 @media (max-width: 767.98px) {
   .timeline-progress {
-    left: 7px;
+    left: 1px;
     margin-left: 0;
   }
 }
@@ -2011,10 +2041,6 @@ main > section {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .timeline::after {
-    background: var(--red);
-  }
-
   .timeline-progress {
     display: none;
   }
