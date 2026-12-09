@@ -15,28 +15,43 @@ function renderSummary(summary, highlights) {
   )
 }
 
-// Lay a winding road through the milestones. The serpentine crosses the
+// Lay a meandering road through the milestones. The serpentine crosses the
 // center line exactly at each node — so every milestone sits ON the road —
-// and swings side to side between them. Each node gets a vertical tangent,
-// so consecutive curves join without kinks and the road only ever runs
-// downhill (Y strictly increases along the path — the driver relies on it).
+// and wanders side to side between them: long descents get multiple bends,
+// no two curves quite the same size, alternating like a real mountain road.
+// Every node gets a vertical tangent, so consecutive curves join without
+// kinks and the road only ever runs downhill (Y strictly increases along
+// the path — the driver relies on it).
 function buildRoadPath({ width, height, nodeYs, straight }) {
   const x = straight ? 9 : width / 2
-  // Swing amplitude: keep the road clear of the cards, which start 70px
-  // from the center line (8px half road + 52px swing stays inside).
-  const sMax = straight ? 0 : Math.min(width * 0.055, 52)
+  // Swing amplitude: keep the road clear of the cards, which start 92px
+  // from the center line (8px half road + 76px swing stays inside).
+  const sMax = straight ? 0 : Math.min(width * 0.075, 76)
+  // Organic bend sizes — the road never repeats the same curve twice
+  const AMPLITUDES = [1, 0.78, 0.92, 0.7]
   const r = (n) => Math.round(n * 10) / 10
   let d = `M ${r(x)} 0 L ${r(x)} ${r(nodeYs[0])}`
+  let bend = 0
   for (let i = 0; i < nodeYs.length - 1; i++) {
     const y0 = nodeYs[i]
     const y1 = nodeYs[i + 1]
     const g = y1 - y0
-    const mid = (y0 + y1) / 2
-    const dd = g * 0.25
-    // Alternate the curve side — like a real road, the bends vary in size.
-    const s = Math.min(sMax, g * 0.4) * (i % 2 === 0 ? 1 : -0.75)
-    d += ` C ${r(x)} ${r(y0 + dd)}, ${r(x + s)} ${r(mid - dd)}, ${r(x + s)} ${r(mid)}`
-    d += ` C ${r(x + s)} ${r(mid + dd)}, ${r(x)} ${r(y1 - dd)}, ${r(x)} ${r(y1)}`
+    // A longer descent gets more bends — the road switchbacks down it,
+    // but each bend keeps enough height to sweep instead of zigzag.
+    const bends = Math.max(1, Math.min(Math.round(g / 190), Math.floor(g / 170)))
+    const bendH = g / bends
+    for (let b = 0; b < bends; b++) {
+      const by0 = y0 + bendH * b
+      const mid = by0 + bendH / 2
+      const dd = bendH * 0.25
+      const s =
+        Math.min(sMax, bendH * 0.45) *
+        AMPLITUDES[bend % AMPLITUDES.length] *
+        (bend % 2 === 0 ? 1 : -1)
+      d += ` C ${r(x)} ${r(by0 + dd)}, ${r(x + s)} ${r(mid - dd)}, ${r(x + s)} ${r(mid)}`
+      d += ` C ${r(x + s)} ${r(mid + dd)}, ${r(x)} ${r(by0 + bendH - dd)}, ${r(x)} ${r(by0 + bendH)}`
+      bend++
+    }
   }
   return `${d} L ${r(x)} ${r(height)}`
 }

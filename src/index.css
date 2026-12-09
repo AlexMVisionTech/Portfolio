@@ -856,12 +856,12 @@ main > section {
 
 .tree-item.left {
   left: 0;
-  padding-right: 70px;
+  padding-right: 92px;
 }
 
 .tree-item.right {
   left: 50%;
-  padding-left: 70px;
+  padding-left: 92px;
 }
 
 /* Node — dot on the trunk with a pulsing halo */
@@ -915,11 +915,12 @@ main > section {
 .tree-item.left .tree-date { left: calc(100% + 26px); }
 .tree-item.right .tree-date { right: calc(100% + 26px); }
 
-/* Branch — curved connector from the node to the card */
+/* Branch — curved connector from the node to the card (spans the gutter
+   the meandering road swings through) */
 .tree-branch {
   position: absolute;
   top: 20px;
-  width: 70px;
+  width: 92px;
   height: 40px;
   z-index: 1;
   border: 2px solid rgba(239, 35, 60, 0.5);
