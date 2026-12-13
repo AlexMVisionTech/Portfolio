@@ -29,25 +29,6 @@ export const profile = {
 }
 
 // ---------------------------------------------------------------------------
-// HERO — the home screen. Enterprise style: lead with the mission statement,
-// the name rides as a professional byline (OPSWAT-style positioning).
-// ---------------------------------------------------------------------------
-export const hero = {
-  eyebrow: 'Data & AI Engineer — Nairobi, Kenya',
-  statement: 'Building the data foundations Africa\u2019s AI runs on.',
-  subcopy:
-    'Speech datasets, annotation pipelines and QA benchmarks for Afrocentric AI models — and the hands-on cybersecurity training that keeps the teams behind them sharp.',
-  byline: 'Alex Mwera',
-  roles: ['Data Engineer', 'AI Engineer', 'Cybersecurity Instructor', 'Software Developer'],
-  orgsLabel: 'Experience across',
-  orgs: ['Qhala', 'CyberPro Global', 'IWAZOLAB', 'Daystar DCAMD', 'KBC'],
-  ctas: [
-    { label: 'View My Work', href: '#portfolio', style: 'primary' },
-    { label: 'Get in Touch', href: '#contact', style: 'outline' },
-  ],
-}
-
-// ---------------------------------------------------------------------------
 // ABOUT — bio, skill progress bars, compact credential list.
 // ---------------------------------------------------------------------------
 export const about = {

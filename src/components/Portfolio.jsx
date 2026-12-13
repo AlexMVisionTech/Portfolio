@@ -52,7 +52,7 @@ export default function Portfolio() {
           </ul>
 
           <div className={`work-list ${shown ? 'in' : ''}`} key={filter}>
-            {visible.map((p) => (
+            {visible.map((p, i) => (
               <a
                 className="work-row"
                 key={p.title}
@@ -60,6 +60,9 @@ export default function Portfolio() {
                 target={p.link ? '_blank' : undefined}
                 rel="noreferrer"
               >
+                <span className="work-num" aria-hidden="true">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
                 <div className="work-main">
                   <h3>{p.title}</h3>
                   <p>{p.description}</p>
