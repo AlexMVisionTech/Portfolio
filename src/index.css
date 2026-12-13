@@ -1,12 +1,12 @@
 /* ==========================================================================
    Alex Mwera — Portfolio
    Faithful recreation of the reference template design:
-   white bg · red #EF233C accent · Montserrat · square buttons
+   white bg · dark navy #0b1d4b accent · Montserrat · square buttons
    ========================================================================== */
 
 :root {
-  --red: #ef233c;
-  --red-dark: #d90429;
+  --navy: #0b1d4b;
+  --navy-dark: #081436;
   --dark: #414141;
   --title: #111111;
   --text: #797979;
@@ -44,7 +44,7 @@ a {
 }
 
 a:hover, a:active, a:focus {
-  color: var(--red);
+  color: var(--navy);
   outline: none;
   text-decoration: none;
 }
@@ -78,10 +78,10 @@ main > section {
   letter-spacing: 1px;
   line-height: 1.4;
   color: var(--white);
-  background: var(--red);
+  background: var(--navy);
   border: 2px solid transparent;
   border-radius: 0;
-  box-shadow: inset 0 0 0 50px var(--red);
+  box-shadow: inset 0 0 0 50px var(--navy);
   cursor: pointer;
   transition: ease-out 0.3s;
   -webkit-transition: ease-out 0.3s;
@@ -89,14 +89,14 @@ main > section {
 }
 
 .btn:hover {
-  color: var(--red);
+  color: var(--navy);
   background: transparent;
-  box-shadow: inset 0 0 0 0 var(--red);
-  border-color: var(--red);
+  box-shadow: inset 0 0 0 0 var(--navy);
+  border-color: var(--navy);
 }
 
 .btn-white {
-  color: var(--red);
+  color: var(--navy);
   background: var(--white);
   box-shadow: inset 0 0 0 50px var(--white);
 }
@@ -171,15 +171,15 @@ main > section {
 }
 
 .brand .accent {
-  color: var(--red-dark);
+  color: var(--navy-dark);
 }
 
 .nav-sticky .brand {
-  color: var(--red);
+  color: var(--navy);
 }
 
 .navbar.nav-sticky .brand .accent {
-  color: var(--red);
+  color: var(--navy);
 }
 
 .nav-links {
@@ -206,7 +206,7 @@ main > section {
 
 .nav-sticky .nav-links a:hover,
 .nav-sticky .nav-links a.active {
-  color: var(--red);
+  color: var(--navy);
 }
 
 .nav-toggle {
@@ -233,7 +233,7 @@ main > section {
   padding: calc(var(--nav-h) + 24px) 0 clamp(48px, 7vh, 80px);
   overflow: hidden;
   background:
-    linear-gradient(rgba(239, 35, 60, 0.95), rgba(239, 35, 60, 0.95)),
+    linear-gradient(rgba(11, 29, 75, 0.95), rgba(11, 29, 75, 0.95)),
     url('/hero-bg.jpg');
   background-position: center;
   background-repeat: no-repeat;
@@ -397,7 +397,7 @@ main > section {
   top: 11px;
   right: 0;
   left: -30px;
-  background: var(--red);
+  background: var(--navy);
   z-index: -1;
 }
 
@@ -408,7 +408,7 @@ main > section {
   height: 3px;
   top: 11px;
   left: 3px;
-  background: var(--red);
+  background: var(--navy);
   z-index: 1;
 }
 
@@ -446,7 +446,7 @@ main > section {
 .about-img {
   position: relative;
   min-height: 420px;
-  background: var(--red);
+  background: var(--navy);
 }
 
 .about-img img {
@@ -509,7 +509,7 @@ main > section {
 .progress .progress-bar {
   width: 0;
   height: 100%;
-  background: var(--red);
+  background: var(--navy);
   border-radius: 10px;
   transition: width 2s ease-out;
 }
@@ -537,7 +537,7 @@ main > section {
   top: 12px;
   bottom: 14px;
   width: 2px;
-  background-image: linear-gradient(to bottom, var(--red) 50%, transparent 0%);
+  background-image: linear-gradient(to bottom, var(--navy) 50%, transparent 0%);
   background-size: 2px 8px;
   opacity: 0.3;
   clip-path: inset(0 0 100% 0);
@@ -576,14 +576,14 @@ main > section {
   margin-left: 2px;
   border-radius: 50%;
   background: var(--white);
-  border: 2px solid var(--red);
+  border: 2px solid var(--navy);
   transition:
     background 0.35s ease calc(var(--i) * 0.14s + 0.12s),
     border-color 0.35s ease calc(var(--i) * 0.14s + 0.12s);
 }
 
 .journey.visible .journey-node {
-  background: var(--red);
+  background: var(--navy);
 }
 
 /* Ping when a stop activates — the live stop pulses forever */
@@ -591,7 +591,7 @@ main > section {
   content: '';
   position: absolute;
   inset: -2px;
-  border: 1.5px solid var(--red);
+  border: 1.5px solid var(--navy);
   border-radius: 50%;
   opacity: 0;
 }
@@ -634,7 +634,7 @@ main > section {
 }
 
 .journey-stop:hover .journey-line h3 {
-  color: var(--red);
+  color: var(--navy);
 }
 
 .journey-org {
@@ -653,17 +653,17 @@ main > section {
   font-weight: 700;
   letter-spacing: 1.2px;
   text-transform: uppercase;
-  color: var(--red);
-  background: rgba(239, 35, 60, 0.07);
-  border: 1px solid rgba(239, 35, 60, 0.18);
+  color: var(--navy);
+  background: rgba(11, 29, 75, 0.07);
+  border: 1px solid rgba(11, 29, 75, 0.18);
   padding: 3px 9px;
   white-space: nowrap;
 }
 
 .chip-live {
   color: var(--white);
-  background: var(--red);
-  border-color: var(--red);
+  background: var(--navy);
+  border-color: var(--navy);
 }
 
 .chip-dot {
@@ -702,12 +702,12 @@ main > section {
 }
 
 .badge-award {
-  color: var(--red);
-  border-color: rgba(239, 35, 60, 0.22);
+  color: var(--navy);
+  border-color: rgba(11, 29, 75, 0.22);
 }
 
 .badge-award:hover {
-  border-color: rgba(239, 35, 60, 0.55);
+  border-color: rgba(11, 29, 75, 0.55);
 }
 
 .badge-lang:hover {
@@ -728,7 +728,7 @@ main > section {
 
   .journey-node {
     transition: none;
-    background: var(--red);
+    background: var(--navy);
   }
 
   .journey.visible .journey-node::after,
@@ -797,7 +797,7 @@ main > section {
 }
 
 .featured-item .price-header {
-  color: var(--red);
+  color: var(--navy);
 }
 
 .price-title h2 {
@@ -850,7 +850,7 @@ main > section {
   content: '';
   position: absolute;
   width: 2px;
-  background: var(--red);
+  background: var(--navy);
   top: 0;
   bottom: 0;
   left: 50%;
@@ -882,7 +882,7 @@ main > section {
   height: 18px;
   z-index: 2;
   background: var(--white);
-  border: 4px solid var(--red);
+  border: 4px solid var(--navy);
   border-radius: 50%;
 }
 
@@ -894,7 +894,7 @@ main > section {
   position: absolute;
   inset: -4px;
   border-radius: 50%;
-  border: 2px solid var(--red);
+  border: 2px solid var(--navy);
   opacity: 0;
   animation: tree-halo 2.4s ease-out infinite;
 }
@@ -914,11 +914,11 @@ main > section {
   font-weight: 700;
   letter-spacing: 1px;
   text-transform: uppercase;
-  color: var(--red);
+  color: var(--navy);
   background: var(--white);
-  border: 1px solid var(--red);
+  border: 1px solid var(--navy);
   border-radius: 999px;
-  box-shadow: 0 2px 8px rgba(239, 35, 60, 0.25);
+  box-shadow: 0 2px 8px rgba(11, 29, 75, 0.25);
   white-space: nowrap;
 }
 
@@ -932,7 +932,7 @@ main > section {
   width: 70px;
   height: 40px;
   z-index: 1;
-  border: 2px solid rgba(239, 35, 60, 0.5);
+  border: 2px solid rgba(11, 29, 75, 0.5);
 }
 
 .tree-item.left .tree-branch {
@@ -999,7 +999,7 @@ main > section {
 
 /* Highlighted phrases inside an accomplishment summary */
 .tree-card p .hl {
-  color: var(--red);
+  color: var(--navy);
   font-weight: 700;
 }
 
@@ -1050,7 +1050,7 @@ main > section {
     width: 36px;
     height: 0;
     border: none;
-    border-top: 2px solid rgba(239, 35, 60, 0.5);
+    border-top: 2px solid rgba(11, 29, 75, 0.5);
   }
 
   .tree-item.left .tree-branch,
@@ -1090,19 +1090,19 @@ main > section {
   font-size: 14px;
   font-weight: 600;
   color: var(--white);
-  background: var(--red);
+  background: var(--navy);
   border: 2px solid transparent;
   border-radius: 0;
-  box-shadow: inset 0 0 0 50px var(--red);
+  box-shadow: inset 0 0 0 50px var(--navy);
   transition: ease-out 0.3s;
 }
 
 .portfolio-filter li:hover,
 .portfolio-filter li.filter-active {
-  color: var(--red);
+  color: var(--navy);
   background: transparent;
-  box-shadow: inset 0 0 0 0 var(--red);
-  border-color: var(--red);
+  box-shadow: inset 0 0 0 0 var(--navy);
+  border-color: var(--navy);
 }
 
 .portfolio-container {
@@ -1122,7 +1122,7 @@ main > section {
   display: grid;
   place-items: center;
   background: linear-gradient(135deg, #f1f1f1, #e2e2e2);
-  color: var(--red);
+  color: var(--navy);
 }
 
 .portfolio-img img {
@@ -1140,7 +1140,7 @@ main > section {
   font-weight: 700;
   letter-spacing: 2px;
   text-transform: uppercase;
-  color: rgba(239, 35, 60, 0.85);
+  color: rgba(11, 29, 75, 0.85);
   text-align: center;
   padding: 10px;
 }
@@ -1165,7 +1165,7 @@ main > section {
   letter-spacing: 1px;
   text-transform: uppercase;
   color: var(--white);
-  background: rgba(239, 35, 60, 0.9);
+  background: rgba(11, 29, 75, 0.9);
   padding: 3px 8px;
 }
 
@@ -1211,7 +1211,7 @@ main > section {
 }
 
 .portfolio-item:hover .portfolio-plus {
-  color: var(--red);
+  color: var(--navy);
 }
 
 @media (max-width: 991.98px) {
@@ -1253,7 +1253,7 @@ main > section {
 }
 
 .gallery-item:focus-visible {
-  box-shadow: 0 0 0 3px var(--red);
+  box-shadow: 0 0 0 3px var(--navy);
 }
 
 .gallery-item img {
@@ -1353,7 +1353,7 @@ main > section {
   display: grid;
   place-items: center;
   background: var(--white);
-  color: var(--red);
+  color: var(--navy);
   font-size: 26px;
   font-weight: 300;
   line-height: 1;
@@ -1363,7 +1363,7 @@ main > section {
 }
 
 .lightbox-close:hover {
-  background: var(--red);
+  background: var(--navy);
   color: var(--white);
 }
 
@@ -1374,7 +1374,7 @@ main > section {
   position: relative;
   margin: 45px 0;
   padding: 90px 0;
-  background: var(--red);
+  background: var(--navy);
 }
 
 .testimonial .quote-icon {
@@ -1441,7 +1441,7 @@ main > section {
 }
 
 .testimonial-text h3 {
-  color: var(--red);
+  color: var(--navy);
   font-size: 18px;
   font-weight: 600;
   margin: 15px 0 10px;
@@ -1529,7 +1529,7 @@ main > section {
   aspect-ratio: 16 / 9;
   display: grid;
   place-items: center;
-  background: linear-gradient(135deg, #ef1f3899, #ef233c99), #f2f2f2;
+  background: linear-gradient(135deg, #0b1d4b99, #164ac899), #f2f2f2;
   color: var(--white);
   overflow: hidden;
 }
@@ -1615,7 +1615,7 @@ main > section {
 .footer {
   position: relative;
   margin-top: 85px;
-  background: var(--red);
+  background: var(--navy);
   padding-top: 60px;
 }
 
@@ -1725,7 +1725,7 @@ main > section {
   transform: translateX(-50%);
   padding: 5px 10px;
   background: var(--white);
-  color: var(--red);
+  color: var(--navy);
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 1.2px;
@@ -1799,9 +1799,9 @@ main > section {
   right: 15px;
   bottom: 15px;
   z-index: 9;
-  background: var(--red);
+  background: var(--navy);
   color: var(--white);
-  box-shadow: inset 0 0 0 50px var(--red);
+  box-shadow: inset 0 0 0 50px var(--navy);
   border: none;
 }
 
@@ -1817,8 +1817,8 @@ main > section {
 .back-to-top:hover {
   color: var(--dark);
   background: transparent;
-  box-shadow: inset 0 0 0 0 var(--red);
-  border: 2px solid var(--red);
+  box-shadow: inset 0 0 0 0 var(--navy);
+  border: 2px solid var(--navy);
 }
 
 /* --------------------------------------------------------------------------
@@ -1838,7 +1838,7 @@ main > section {
   }
 
   .brand {
-    color: var(--red) !important;
+    color: var(--navy) !important;
   }
 
   .nav-toggle {
@@ -1876,7 +1876,7 @@ main > section {
   }
 
   .nav-links a.active {
-    color: var(--red) !important;
+    color: var(--navy) !important;
   }
 
   .about {
@@ -1910,7 +1910,7 @@ main > section {
 
 /* Base line becomes faint; the glowing progress line draws over it */
 .timeline::after {
-  background: rgba(239, 35, 60, 0.15);
+  background: rgba(11, 29, 75, 0.15);
 }
 
 .timeline-progress {
@@ -1921,8 +1921,8 @@ main > section {
   margin-left: -2px;
   height: 0;
   border-radius: 2px;
-  background: linear-gradient(180deg, var(--red), #ff8a9b);
-  box-shadow: 0 0 14px rgba(239, 35, 60, 0.75);
+  background: linear-gradient(180deg, var(--navy), #164ac8);
+  box-shadow: 0 0 14px rgba(11, 29, 75, 0.75);
   z-index: 1;
 }
 
@@ -1935,9 +1935,9 @@ main > section {
   height: 12px;
   margin-left: -6px;
   background: var(--white);
-  border: 2px solid var(--red);
+  border: 2px solid var(--navy);
   border-radius: 50%;
-  box-shadow: 0 0 12px rgba(239, 35, 60, 0.9);
+  box-shadow: 0 0 12px rgba(11, 29, 75, 0.9);
 }
 
 @media (max-width: 767.98px) {
@@ -2012,7 +2012,7 @@ main > section {
 
 @media (prefers-reduced-motion: reduce) {
   .timeline::after {
-    background: var(--red);
+    background: var(--navy);
   }
 
   .timeline-progress {
@@ -2044,7 +2044,7 @@ main > section {
 }
 
 .timeline.tree-fx .tree-branch {
-  border-color: rgba(239, 35, 60, 0.3);
+  border-color: rgba(11, 29, 75, 0.3);
   transition: border-color 0.6s ease, filter 0.6s ease;
 }
 
@@ -2061,32 +2061,32 @@ main > section {
   filter: brightness(1) saturate(1);
   box-shadow:
     0 0 60px rgba(0, 0, 0, 0.08),
-    0 0 0 1px rgba(239, 35, 60, 0.3),
-    0 6px 32px rgba(239, 35, 60, 0.28);
+    0 0 0 1px rgba(11, 29, 75, 0.3),
+    0 6px 32px rgba(11, 29, 75, 0.28);
 }
 
-.tree-item.lit.left .tree-card { border-right-color: var(--red); }
-.tree-item.lit.right .tree-card { border-left-color: var(--red); }
+.tree-item.lit.left .tree-card { border-right-color: var(--navy); }
+.tree-item.lit.right .tree-card { border-left-color: var(--navy); }
 
 .tree-item.lit .tree-branch {
-  border-color: var(--red);
-  filter: drop-shadow(0 0 4px rgba(239, 35, 60, 0.55));
+  border-color: var(--navy);
+  filter: drop-shadow(0 0 4px rgba(11, 29, 75, 0.55));
 }
 
 .tree-item.lit .tree-node {
-  background: var(--red);
-  box-shadow: 0 0 0 5px rgba(239, 35, 60, 0.18), 0 0 16px rgba(239, 35, 60, 0.6);
+  background: var(--navy);
+  box-shadow: 0 0 0 5px rgba(11, 29, 75, 0.18), 0 0 16px rgba(11, 29, 75, 0.6);
   animation: tree-node-flash 0.7s ease-out;
 }
 
 @keyframes tree-node-flash {
-  0% { box-shadow: 0 0 0 7px rgba(239, 35, 60, 0.4), 0 0 32px rgba(239, 35, 60, 0.95); }
+  0% { box-shadow: 0 0 0 7px rgba(11, 29, 75, 0.4), 0 0 32px rgba(11, 29, 75, 0.95); }
 }
 
 .tree-item.lit .tree-date {
-  background: var(--red);
+  background: var(--navy);
   color: var(--white);
-  box-shadow: 0 2px 12px rgba(239, 35, 60, 0.5);
+  box-shadow: 0 2px 12px rgba(11, 29, 75, 0.5);
 }
 
 /* ==========================================================================
@@ -2154,7 +2154,7 @@ main > section {
 }
 
 .work-row:hover {
-  background: rgba(239, 35, 60, 0.04);
+  background: rgba(11, 29, 75, 0.04);
 }
 
 .work-num {
@@ -2166,7 +2166,7 @@ main > section {
 }
 
 .work-row:hover .work-num {
-  color: var(--red);
+  color: var(--navy);
 }
 
 .work-main h3 {
@@ -2179,7 +2179,7 @@ main > section {
 
 .work-row:hover .work-main h3 {
   transform: translateX(8px);
-  color: var(--red);
+  color: var(--navy);
 }
 
 .work-main p {
@@ -2203,7 +2203,7 @@ main > section {
   font-weight: 700;
   letter-spacing: 1.5px;
   text-transform: uppercase;
-  color: var(--red);
+  color: var(--navy);
 }
 
 .work-tags {
@@ -2223,7 +2223,7 @@ main > section {
 }
 
 .work-row:hover .work-arrow {
-  color: var(--red);
+  color: var(--navy);
 }
 
 .work-row:hover .work-arrow svg {
@@ -2302,7 +2302,7 @@ main > section {
   place-items: center;
   width: 44px;
   height: 44px;
-  background: var(--red);
+  background: var(--navy);
   color: var(--white);
   font-weight: 800;
   font-size: 14px;
@@ -2332,7 +2332,7 @@ main > section {
 }
 
 .about-id-card .id-loc svg {
-  color: var(--red);
+  color: var(--navy);
   flex-shrink: 0;
 }
 
@@ -2361,8 +2361,8 @@ main > section {
 }
 
 .about-roles span:hover {
-  border-color: var(--red);
-  color: var(--red);
+  border-color: var(--navy);
+  color: var(--navy);
 }
 
 .about-roles span::before {
@@ -2370,7 +2370,7 @@ main > section {
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: var(--red);
+  background: var(--navy);
   flex-shrink: 0;
 }
 
@@ -2389,7 +2389,7 @@ main > section {
   line-height: 1.75;
   color: var(--title);
   padding-left: 18px;
-  border-left: 3px solid var(--red);
+  border-left: 3px solid var(--navy);
 }
 
 /* Small uppercase section labels */
@@ -2399,7 +2399,7 @@ main > section {
   font-weight: 700;
   letter-spacing: 2.2px;
   text-transform: uppercase;
-  color: var(--red);
+  color: var(--navy);
 }
 
 /* Skills — full-width rows, fine bars with glowing tips */
@@ -2423,7 +2423,7 @@ main > section {
 .about .skill-name p:last-child {
   font-size: 11.5px;
   font-weight: 700;
-  color: var(--red);
+  color: var(--navy);
 }
 
 .about .progress {
@@ -2437,7 +2437,7 @@ main > section {
 .about .progress .progress-bar {
   position: relative;
   border-radius: 5px;
-  background: linear-gradient(90deg, var(--red-dark), var(--red) 60%, #ff5a6e);
+  background: linear-gradient(90deg, var(--navy-dark), var(--navy) 60%, #164ac8);
   transition: width 1.6s cubic-bezier(0.2, 0.65, 0.3, 1);
 }
 
@@ -2450,9 +2450,9 @@ main > section {
   width: 9px;
   height: 9px;
   background: var(--white);
-  border: 2px solid var(--red);
+  border: 2px solid var(--navy);
   border-radius: 50%;
-  box-shadow: 0 0 8px rgba(239, 35, 60, 0.45);
+  box-shadow: 0 0 8px rgba(11, 29, 75, 0.45);
 }
 
 /* Tech stack — categorized chip rows echoing the identity chips */
@@ -2498,8 +2498,8 @@ main > section {
 }
 
 .tech-chip:hover {
-  border-color: var(--red);
-  color: var(--red);
+  border-color: var(--navy);
+  color: var(--navy);
 }
 
 @media (max-width: 767.98px) {
@@ -2558,7 +2558,7 @@ main > section {
   content: '';
   width: 28px;
   height: 2px;
-  background: var(--red);
+  background: var(--navy);
 }
 
 .about .section-header p::after {

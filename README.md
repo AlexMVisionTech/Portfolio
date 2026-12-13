@@ -1,6 +1,6 @@
 # Alex Mwera — Portfolio
 
-A single-page portfolio for an **AI & Data Engineer**, built with **React + Vite**, styled as a faithful recreation of the reference design: white background, red `#EF233C` accent, Montserrat typography, square buttons, red hero + red quote band, alternating timeline, and pricing-style highlight cards.
+A single-page portfolio for an **AI & Data Engineer**, built with **React + Vite**, styled as a faithful recreation of the reference design: white background, dark navy `#0b1d4b` accent, Montserrat typography, square buttons, navy hero + navy quote band, alternating timeline, and pricing-style highlight cards.
 
 ## Run it locally
 
@@ -27,7 +27,7 @@ npm run preview   # optional: preview the production build
 | "Career Highlights" number cards           | `networth`             |
 | Accomplishments timeline cards             | `experience`           |
 | Portfolio cards + filter categories        | `projects`             |
-| Quote carousel on the red band             | `quotes`               |
+| Quote carousel on the navy band             | `quotes`               |
 | Blog/article cards (empty `[]` = hidden)   | `articles`             |
 | Navigation menu                            | `navLinks`             |
 
@@ -36,7 +36,7 @@ Anything marked `[EDIT]` is placeholder text waiting for your real details.
 ### Your photo (already set up)
 `public/profile-photo.jpg` is used everywhere — the hero box, the about card, and the quote avatar. To swap it, replace that file (or run `node scripts/optimize-photo.mjs <new-photo.jpg> public/profile-photo.jpg` to auto-resize for web). The full-resolution master lives in `assets-src/` (gitignored).
 
-Optional `public/hero-bg.jpg` sits behind the red hero overlay.
+Optional `public/hero-bg.jpg` sits behind the navy hero overlay.
 
 ### Add your CV
 Drop `Alex-Mwera-CV.pdf` into `public/` and set `resumeUrl: '/Alex-Mwera-CV.pdf'` — a "Download CV" button appears in the hero.
