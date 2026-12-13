@@ -6,8 +6,8 @@ export default function About() {
     <section className="about" id="about">
       <div className="about-grid">
         <div className="about-img">
-          {profile.photo ? (
-            <img src={profile.photo} alt={profile.name} />
+          {profile.aboutPhoto || profile.photo ? (
+            <img src={profile.aboutPhoto || profile.photo} alt={profile.name} />
           ) : (
             <div className="fallback">
               <span aria-hidden="true">{profile.initials}</span>

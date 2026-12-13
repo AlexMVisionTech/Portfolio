@@ -17,8 +17,9 @@ export const profile = {
   phone: '+254 708 696 356',
   email: 'alexmwera1@gmail.com',
 
-  // Photo: public/profile-photo.jpg (drop-in replaceable)
+  // Photos: hero uses photo, the About card uses aboutPhoto (falls back to photo)
   photo: '/profile-photo.jpg',
+  aboutPhoto: '/profile_2.jpg',
 
   socials: {
     linkedin: 'https://www.linkedin.com/in/alex-mwera-222256y/',
@@ -38,7 +39,7 @@ export const about = {
   roles: ['Data Engineer', 'AI Engineer', 'Cybersecurity Instructor', 'Software Developer'],
   paragraphs: [
     'Data & AI Engineer with a BSc in Computer Science from Daystar University, experienced in building speech datasets, annotation workflows and QA benchmarks for AI models at Qhala, and processing media datasets at KBC. Skilled in Python, SQL and REST API design, with award-winning hackathon projects.',
-    'I collaborate across data science and software teams to deliver reliable data infrastructure, model benchmarking and automated QA pipelines — from Afrolingo\u2019s low-resource language data to Hakii AI\u2019s legal pipelines. Beyond data, I train the next generation of defenders as a Cybersecurity Instructor at CyberPro Global, running live-fire labs, SOC operations and CTF hackathons, and ship end-to-end products as a Volunteer Software Developer at IWAZOLAB.',
+    'I collaborate across data science and software teams to deliver reliable data infrastructure, model benchmarking and automated QA pipelines, from Afrolingo\u2019s low-resource language data to Hakii AI\u2019s legal pipelines. Beyond data, I train the next generation of defenders as a Cybersecurity Instructor at CyberPro Global, running live-fire labs, SOC operations and CTF hackathons, and ship end-to-end products as a Volunteer Software Developer at IWAZOLAB.',
   ],
   skills: [
     { name: 'Python · SQL · Pandas', pct: 90 },
@@ -96,9 +97,9 @@ export const about = {
     },
   ],
   awards: [
-    'Winner — Machakos HackFest 2025',
-    '1st Place, Blockchain Track — MKSU Hackfest (Google Developers)',
-    '1st Place, People\u2019s Choice — NASA Space Apps Hackathon',
+    'Winner, Machakos HackFest 2025',
+    '1st Place, Blockchain Track at MKSU Hackfest (Google Developers)',
+    '1st Place, People\u2019s Choice at NASA Space Apps Hackathon',
   ],
   languages: ['English (Fluent)', 'Kiswahili (Fluent)'],
 }
@@ -187,7 +188,7 @@ export const projects = [
     short: 'ALB',
     link: 'https://airlabafrica.com/',
     description:
-      'Designed and built airlabafrica.com — the official website of AIRLAB, Africa\u2019s premier AI security research laboratory hosted by the Kenya School of Government. A multi-page React + Vite platform spanning AI research, innovation and AI security programmes, reports, careers, the Cyberweek Africa network and the Executive Certificate in Agentic AI for Leaders.',
+      'Designed and built airlabafrica.com, the official website of AIRLAB, Africa\u2019s premier AI security research laboratory hosted by the Kenya School of Government. A multi-page React + Vite platform spanning AI research, innovation and AI security programmes, reports, careers, the Cyberweek Africa network and the Executive Certificate in Agentic AI for Leaders.',
   },
   {
     title: 'ETENDERX',
