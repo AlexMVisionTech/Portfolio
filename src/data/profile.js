@@ -199,6 +199,16 @@ export const experience = [
 // ---------------------------------------------------------------------------
 export const projects = [
   {
+    title: 'AIRLAB Africa',
+    category: 'Web Apps',
+    tags: ['React', 'Vite', 'AI Security'],
+    image: '',
+    short: 'ALB',
+    link: 'https://airlabafrica.com/',
+    description:
+      'Designed and built airlabafrica.com — the official website of AIRLAB, Africa\u2019s premier AI security research laboratory hosted by the Kenya School of Government. A multi-page React + Vite platform spanning AI research, innovation and AI security programmes, reports, careers, the Cyberweek Africa network and the Executive Certificate in Agentic AI for Leaders.',
+  },
+  {
     title: 'ETENDERX',
     category: 'Blockchain',
     tags: ['AI', 'Blockchain', 'E-Procurement'],
