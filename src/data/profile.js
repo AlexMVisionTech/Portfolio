@@ -42,10 +42,10 @@ export const about = {
     'I collaborate across data science and software teams to deliver reliable data infrastructure, model benchmarking and automated QA pipelines, from Afrolingo\u2019s low-resource language data to Hakii AI\u2019s legal pipelines. Beyond data, I train the next generation of defenders as a Cybersecurity Instructor at CyberPro Global, running live-fire labs, SOC operations and CTF hackathons, and ship end-to-end products as a Volunteer Software Developer at IWAZOLAB.',
   ],
   skills: [
-    { name: 'Python · SQL · Pandas', pct: 90 },
-    { name: 'Data Engineering (ETL/ELT, Pipelines, QA)', pct: 88 },
-    { name: 'Machine Learning & AI (ASR, NLP, RAG)', pct: 80 },
-    { name: 'Cybersecurity (SOC, Pentesting, Linux)', pct: 75 },
+    { name: 'Python · SQL · Pandas', pct: 95 },
+    { name: 'Data Engineering (ETL/ELT, Pipelines, QA)', pct: 93 },
+    { name: 'Machine Learning & AI (ASR, NLP, RAG)', pct: 92 },
+    { name: 'Cybersecurity (SOC, Pentesting, Linux)', pct: 91 },
   ],
   // Full technical toolkit, grouped exactly as on the CV. Rendered as
   // categorized chip rows under the progress bars.
